@@ -1,0 +1,99 @@
+/* ASHEN BANNER — Ember Tactics: page shell around the 1280x720 canvas. */
+
+:root {
+  --ember-bg: #17100d;
+  --ember-panel: #241811;
+  --ember-gold: #e8b45a;
+  --ember-text: #f3e5cf;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #4a2417 0%, rgba(74, 36, 23, 0) 62%),
+    radial-gradient(900px 600px at 85% 110%, #33200f 0%, rgba(51, 32, 15, 0) 55%),
+    var(--ember-bg);
+  color: var(--ember-text);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+}
+
+#game-canvas {
+  flex: none;
+  width: min(1280px, 100vw, 177.78vh);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  display: block;
+  border: 2px solid #6b4423;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 4px rgba(232, 180, 90, 0.12),
+    0 24px 70px rgba(0, 0, 0, 0.65),
+    0 0 90px rgba(255, 120, 40, 0.14);
+  background: #20140e;
+  cursor: pointer;
+  outline: none;
+}
+
+#game-canvas:focus-visible {
+  border-color: var(--ember-gold);
+  box-shadow:
+    0 0 0 4px rgba(232, 180, 90, 0.35),
+    0 24px 70px rgba(0, 0, 0, 0.65);
+}
+
+#fallback {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  color: #c9a877;
+}
+
+/* The fallback line is only useful when scripts never run. */
+body.game-ready #fallback {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  #stage {
+    padding: 6px;
+  }
+
+  #game-canvas {
+    border-radius: 6px;
+  }
+}
+
+/* At exactly the game's native size (and below) go full-bleed so the
+   1280x720 frame fills the window edge to edge with no cropping. */
+@media (max-width: 1320px) {
+  #stage {
+    padding: 0;
+    gap: 0;
+    min-height: 100vh;
+  }
+
+  #game-canvas {
+    width: min(100vw, 177.78vh);
+    max-width: 1280px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

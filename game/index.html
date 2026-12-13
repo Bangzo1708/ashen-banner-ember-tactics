@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASHEN BANNER — Ember Tactics</title>
+<meta name="description" content="A turn-based tactics campaign: lead six banner heroes across three ember-lit battlefields, outmanoeuvre the Ashen Host, and take the Throne of Ash.">
+<meta name="theme-color" content="#2b1a2e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <canvas id="game-canvas" width="1280" height="720" tabindex="0"
+    aria-label="Ashen Banner, a turn-based tactics game. Click a highlighted tile to move the active hero, click an enemy in red range to attack."></canvas>
+  <p id="fallback">ASHEN BANNER needs JavaScript and a canvas-capable browser.</p>
+  <noscript><p>Enable JavaScript to raise the banner — the whole game runs locally, with no downloads.</p></noscript>
+</main>
+
+<!-- Data first: unit classes, then the three campaign maps. -->
+<script src="js/data-units.js"></script>
+<script src="js/data-maps.js"></script>
+<!-- Rules: terrain, movement, combat maths, enemy brains, initiative. -->
+<script src="js/terrain.js"></script>
+<script src="js/pathfinding.js"></script>
+<script src="js/combat.js"></script>
+<script src="js/enemy-ai.js"></script>
+<script src="js/turn-order.js"></script>
+<!-- Presentation: board, unit figures, interface panels, effects, sound. -->
+<script src="js/render-board.js"></script>
+<script src="js/render-units.js"></script>
+<script src="js/render-ui.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/audio.js"></script>
+<!-- Flow: input handling, campaign state, and the main loop. -->
+<script src="js/input.js"></script>
+<script src="js/campaign.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
